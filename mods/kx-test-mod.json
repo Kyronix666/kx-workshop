@@ -1,0 +1,64 @@
+{
+ "id": "kx-test-mod",
+ "author": "Kyronix666",
+ "author_id": 144138376,
+ "repo": "https://github.com/Kyronix666/kx-test-mod",
+ "created": "2026-12-05T14:52:28Z",
+ "versions": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-05T14:49:23Z",
+   "url": "https://github.com/Kyronix666/kx-test-mod/releases/download/v1.0.0/kx-test-mod-1.0.0.zip",
+   "sha256": "83bd9a1b383c2bf969a11170bf9620fb67a1f48ec2c444e857f095cc69be5482",
+   "size": 507,
+   "unpacked": 267,
+   "files": [
+    {
+     "path": "mod.json",
+     "size": 230,
+     "sha256": "be1bf1088921ecc6c1d255629e78fb954db043d7b3e809a827e869676d6a3326"
+    },
+    {
+     "path": "settings.txt",
+     "size": 27,
+     "sha256": "479fdb5c7cdb9e2c42295a94b0566575051c2a1cc834f697ba117c039ce02972"
+    },
+    {
+     "path": "README.md",
+     "size": 10,
+     "sha256": "e7c8d98bb373abb5167863a2a672598af87815d3716253b90297bc59cf5289b7"
+    }
+   ],
+   "settings": [
+    [
+     "VICTORY_AMBIENT",
+     "1.1"
+    ]
+   ],
+   "dlls": {},
+   "engine_min": "",
+   "game_compat": "",
+   "depends": [],
+   "scans": [
+    {
+     "engine": "ClamAV",
+     "result": "clean",
+     "date": "2026-12-05T14:52:28Z"
+    },
+    {
+     "engine": "VirusTotal (hash)",
+     "result": "unavailable"
+    }
+   ],
+   "checked": "2026-12-05T14:52:28Z"
+  }
+ ],
+ "name": "KX Test Mod (ambient light)",
+ "description": "Test of the Workshop pipeline: raises the ambient light a little. Will be withdrawn after the test.",
+ "type": "settings",
+ "source": "",
+ "image_sha256": "167babafcfc29d650e7f4fa3d10e549b5c142a550480f276f55292b5a5968f12",
+ "image_path": "preview.png",
+ "updated": "2026-12-05T14:52:28Z",
+ "review": "automatic"
+}
