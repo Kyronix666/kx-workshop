@@ -1,0 +1,12 @@
+{
+ "format": 1,
+ "generated": "2026-12-05T14:57:20Z",
+ "mods": [],
+ "revoked": [
+  {
+   "id": "kx-test-mod",
+   "reason": "Test mod of the publication pipeline, withdrawn after the test",
+   "date": "2026-12-05"
+  }
+ ]
+}
