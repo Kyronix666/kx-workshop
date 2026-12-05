@@ -1,0 +1,12 @@
+# Free plan: 100k requests/day, KV 100k reads + 1k writes/day. Over the limit the service answers errors:
+# the launcher then shows nothing (no ban screen) and the publication Action refuses (fail closed).
+name = "kx-workshop-mod"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "KX_MOD"
+id = "TO_FILL_AFTER_wrangler_kv_namespace_create"
+
+# Secrets (never in this file): npx wrangler secret put KX_MOD_SECRET ; npx wrangler secret put KX_ADMIN_SECRET

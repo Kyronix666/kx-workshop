@@ -1,0 +1,13 @@
+name: Report a mod
+description: A mod that harms, steals, breaks the game or is not what it says.
+title: "Report: "
+labels: [report]
+body:
+  - type: input
+    id: mod
+    attributes: { label: Mod id }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happens }
+    validations: { required: true }

@@ -1,0 +1,28 @@
+name: Publish a mod
+description: Put a mod of your public repository in the Kyronixx Workshop (the launcher's "Publish a mod" fills this for you).
+title: "Publish: "
+body:
+  - type: input
+    id: repository
+    attributes: { label: Repository, description: "https://github.com/<you>/<repository> (public, yours)" }
+    validations: { required: true }
+  - type: input
+    id: name
+    attributes: { label: Name, description: "What the mod does, e.g. 3D Minimap, Improved Reflections" }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, description: "MAJOR.MINOR.PATCH; your repository has a release tagged v<version> with one .zip asset" }
+    validations: { required: true }
+  - type: textarea
+    id: description
+    attributes: { label: Description, description: "Precisely what the mod does" }
+    validations: { required: true }
+  - type: input
+    id: image
+    attributes: { label: Image, description: "Path in your repository of a PNG/JPEG of the mod in the game (at the release's tag)" }
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes: { label: Type, options: [settings, dll] }
+    validations: { required: true }

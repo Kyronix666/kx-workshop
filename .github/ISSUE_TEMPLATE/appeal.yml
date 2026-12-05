@@ -1,0 +1,9 @@
+name: Contest a sanction
+description: You think a warning or a Workshop ban on your account is a mistake.
+title: "Appeal"
+labels: [appeal]
+body:
+  - type: textarea
+    id: why
+    attributes: { label: Why it is a mistake, description: "A moderator answers here. Do not post private data." }
+    validations: { required: true }
