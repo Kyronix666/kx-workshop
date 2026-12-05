@@ -411,8 +411,11 @@ def evaluate(ticket: dict, sender: dict, fetch=None) -> dict:
         raise Refused(f'the id "{man["id"]}" belongs to another author')
     if existing and any(v['version'] == version for v in existing['versions']):
         raise Refused(f'version {version} is already in the Workshop: publish a new version')
-    if len(img) > MAX_IMAGE or not (img[:8] == b'\x89PNG\r\n\x1a\n' or img[:3] == b'\xff\xd8\xff'):
+    size = image_size(img) if len(img) <= MAX_IMAGE else None
+    if not size:
         raise Refused('the image is not a PNG or JPEG of at most 2 MB')
+    if not (320 <= size[0] <= 4096 and 180 <= size[1] <= 4096):
+        raise Refused(f'the image is {size[0]}x{size[1]}: between 320x180 and 4096x4096 please (a picture of the mod in the game)')
     results = scan(data, info)
     verdict = scan_verdict(results)
     if verdict == 'detected':
@@ -436,6 +439,24 @@ def evaluate(ticket: dict, sender: dict, fetch=None) -> dict:
     entry['review'] = 'pending' if native else 'automatic'
     return {'decision': 'pending-review' if native else 'published', 'mod': man['id'], 'entry': entry,
             'image': img, 'scans': results}
+
+
+def image_size(b):
+    """(width, height) of a real PNG or JPEG, else None (the header alone is not enough)."""
+    import struct
+    if b[:8] == b'\x89PNG\r\n\x1a\n' and len(b) > 33 and b[12:16] == b'IHDR':
+        return struct.unpack('>II', b[16:24])
+    if b[:3] == b'\xff\xd8\xff':
+        i = 2
+        while i + 9 < len(b):
+            if b[i] != 0xFF:
+                return None
+            m, n = b[i + 1], struct.unpack('>H', b[i + 2:i + 4])[0]
+            if m in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack('>HH', b[i + 5:i + 9])
+                return (w, h)
+            i += 2 + n
+    return None
 
 
 def default_fetch(owner, repo, version, image, sender):

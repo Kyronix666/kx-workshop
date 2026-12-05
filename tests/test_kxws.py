@@ -5,7 +5,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'tools'))
 import kxws  # noqa: E402
 
-PNG = b'\x89PNG\r\n\x1a\n' + b'\0' * 64
+def make_png(w=640, h=360, rgb=(200, 120, 90)):
+    import struct, zlib
+    row = b'\0' + bytes(rgb) * w
+    chunk = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0))
+            + chunk(b'IDAT', zlib.compress(row * h)) + chunk(b'IEND', b''))
+
+
+PNG = make_png()
 
 
 def make_zip(entries: dict, mod: dict | None = None, raw_names: list | None = None) -> bytes:
@@ -135,6 +143,14 @@ class Submissions(unittest.TestCase):
         self.assertEqual(r['decision'], 'published')
         kxws.save(r)
         self.assertTrue((self.tmp / 'mods' / 'bright-nights.json').exists())
+
+    def test_fake_or_tiny_image_refused(self):
+        for img in (b'\x89PNG\r\n\x1a\n' + b'\0' * 64, make_png(32, 32)):
+            f = self.fetch_for(good_settings_zip())
+            g = lambda o, r, v, i, s, f=f, img=img: f(o, r, v, i, s)[:4] + (img,)
+            with self.assertRaises(kxws.Refused) as c:
+                kxws.evaluate(self.ticket(), {'login': 'alice', 'id': 7}, g)
+            self.assertIn('image', str(c.exception))
 
     def test_incomplete_scan_refuses(self):
         kxws.clamav_scan = lambda data: {'engine': 'ClamAV', 'result': 'unavailable'}
