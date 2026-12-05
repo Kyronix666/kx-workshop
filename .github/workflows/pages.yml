@@ -6,7 +6,7 @@ on:
     paths: ['mods/**', 'images/**', 'revoked.json', 'tools/kxws.py']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency: { group: pages, cancel-in-progress: true }
@@ -21,6 +21,14 @@ jobs:
       - run: pip install -q cryptography
       - env: { KX_WS_KEY: '${{ secrets.KX_WS_KEY }}' }
         run: python tools/kxws.py build --out site
+      - name: Mirror branch for jsDelivr and raw (fallbacks of the launcher)
+        run: |
+          cd site && git init -q -b catalog && git add -A
+          git -c user.name='kx-workshop[bot]' -c user.email='kx-workshop@users.noreply.github.com' commit -q -m "catalog ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" catalog
+          rm -rf .git
+          curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${{ github.repository }}@catalog/catalog.json" || true
+          curl -s -o /dev/null "https://purge.jsdelivr.net/gh/${{ github.repository }}@catalog/catalog.json.sig" || true
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4
