@@ -5,3 +5,5 @@ worker/.wrangler/
 worker/node_modules/
 *.pem
 *.xml
+receipts/
+review-receipts/
