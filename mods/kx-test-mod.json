@@ -6,6 +6,53 @@
  "created": "2026-12-05T14:52:28Z",
  "versions": [
   {
+   "version": "1.1.0",
+   "date": "2026-12-05T14:53:49Z",
+   "url": "https://github.com/Kyronix666/kx-test-mod/releases/download/v1.1.0/kx-test-mod-1.1.0.zip",
+   "sha256": "d0d16b3e4638782f1fdb0ec62d76f7b089893f5ed224833df25c44042b873387",
+   "size": 507,
+   "unpacked": 267,
+   "files": [
+    {
+     "path": "mod.json",
+     "size": 230,
+     "sha256": "5b2fd745bdfd7bf4da35a2d5a53fdb47dccac3c2d2fb0435e88583972fef0cb8"
+    },
+    {
+     "path": "settings.txt",
+     "size": 27,
+     "sha256": "a4ec40cceca9a38ef5ac3a7b9a5ceb783e2152c49709e1664b558207a0623ae0"
+    },
+    {
+     "path": "README.md",
+     "size": 10,
+     "sha256": "e7c8d98bb373abb5167863a2a672598af87815d3716253b90297bc59cf5289b7"
+    }
+   ],
+   "settings": [
+    [
+     "VICTORY_AMBIENT",
+     "1.2"
+    ]
+   ],
+   "dlls": {},
+   "engine_min": "",
+   "game_compat": "",
+   "depends": [],
+   "scans": [
+    {
+     "engine": "ClamAV",
+     "result": "clean",
+     "date": "2026-12-05T14:54:24Z"
+    },
+    {
+     "engine": "VirusTotal (hash)",
+     "result": "unavailable"
+    }
+   ],
+   "checked": "2026-12-05T14:54:24Z"
+  },
+  {
    "version": "1.0.0",
    "date": "2026-12-05T14:49:23Z",
    "url": "https://github.com/Kyronix666/kx-test-mod/releases/download/v1.0.0/kx-test-mod-1.0.0.zip",
@@ -59,6 +106,6 @@
  "source": "",
  "image_sha256": "167babafcfc29d650e7f4fa3d10e549b5c142a550480f276f55292b5a5968f12",
  "image_path": "preview.png",
- "updated": "2026-12-05T14:52:28Z",
+ "updated": "2026-12-05T14:54:24Z",
  "review": "automatic"
 }
