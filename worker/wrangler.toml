@@ -7,6 +7,6 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "KX_MOD"
-id = "TO_FILL_AFTER_wrangler_kv_namespace_create"
+id = "8fc6f5cc721042d0af029be10c487886"
 
 # Secrets (never in this file): npx wrangler secret put KX_MOD_SECRET ; npx wrangler secret put KX_ADMIN_SECRET
